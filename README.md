@@ -3,7 +3,7 @@
 - **Ders:** Bilişim Sistemleri ve Teknolojileri Bölümü – Sistem Analizi ve Tasarımı
 - **Hazırlayan:** Yusuf Görkem Şen (`2501022007`)
 - **Öğretim Elemanı:** Tuncay Sevindik
-- **Teslim Tarihi:** 25.12.2026
+- **Teslim Tarihi:** 19.12.2026
 
 ## Sistemin Kısa Tanımı
 **FİLOTA**, kurgusal **Marmara Teknik Saha Hizmetleri A.Ş.** (145 çalışan, 16 şirket aracı, günlük ortalama 22–30 görev hareketi) için geliştirilmiş kurumsal araç talep, yönetici onayı, filo tahsis/teslim-iade ve yakıt masraf takip sistemidir. Mevcut kâğıt "Araç Çıkış Defteri", WhatsApp yazışmaları ve aylık Excel takibinden kaynaklanan çakışma, gecikme ve maliyet belirsizliği sorunlarını ortadan kaldırmak üzere tasarlanmıştır.
