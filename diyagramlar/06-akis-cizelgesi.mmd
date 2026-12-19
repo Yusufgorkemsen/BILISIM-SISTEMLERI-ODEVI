@@ -1,0 +1,10 @@
+flowchart TD
+    A([Başla]) --> B[/Talep No ve Araç Seçimi Gir/]
+    B --> C1{Talep durumu<br/>Onaylandı mı?}
+    C1 -- Hayır --> X1[/Hata: Talep henüz onaylanmamış/] --> Z([Bitir])
+    C1 -- Evet --> C2{Personelin açık<br/>tahsisi var mı?}
+    C2 -- Evet --> X2[/Uyarı: Açık araç iade edilmeden yeni tahsis yapılamaz/] --> Z
+    C2 -- Hayır --> C3{Seçilen aracın<br/>durumu Müsait mi?}
+    C3 -- Hayır --> X3[/Uyarı: Seçilen araç görevde veya bakımda/] --> Z
+    C3 -- Evet --> F[GOREV_TAHSIS kaydı oluştur<br/>ARAC.durum = Görevde<br/>ARAC_TALEBI.durum = Tahsis Edildi]
+    F --> G[/Araç Teslim Formu Yazdır/] --> Z

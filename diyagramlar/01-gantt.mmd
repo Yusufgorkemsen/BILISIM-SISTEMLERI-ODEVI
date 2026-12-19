@@ -1,0 +1,19 @@
+gantt
+    title FİLOTA Proje Takvimi (Toplam 8 Saat)
+    dateFormat YYYY-MM-DD HH:mm
+    axisFormat %d.%m %H:%M
+
+    section Oturum 1 – 18.12.2026 (2 saat)
+    Konu onayı ve kurumsal kapsam tanımı         :p1, 2026-12-18 13:00, 30m
+    Sistem teklifi, SWOT, KBF, ASA, Gantt        :p2, after p1, 90m
+
+    section Ders Dışı Çalışma – 18–24.12.2026 (4 saat)
+    Simüle görüşme, anket ve ihtiyaç analizi     :a1, 2026-12-21 13:00, 45m
+    İFAD, VAD, VİD, veri sözlüğü ve akış çizelgesi :a2, after a1, 105m
+    Ekran hiyerarşisi ve Stitch ekran istemleri  :t1, after a2, 60m
+    CREATE TABLE ve fiziksel veritabanı betiği   :t2, after t1, 30m
+
+    section Oturum 2 – 25.12.2026 (2 saat)
+    Örnek veri, SQL sorguları ve karar dalı testi :u1, 2026-12-25 13:00, 45m
+    Sistem Tasarım Dosyası birleştirme ve kontrol :u2, after u1, 30m
+    Sunum ve değerlendirme                       :u3, after u2, 45m

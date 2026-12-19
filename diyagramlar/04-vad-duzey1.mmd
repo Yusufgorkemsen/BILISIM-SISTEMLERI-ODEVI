@@ -1,0 +1,45 @@
+flowchart LR
+    Personel[Talep Eden Personel]
+    Yonetici[Birim Yöneticisi]
+    FiloSorumlusu[Filo Sorumlusu]
+
+    P1([1.0 Talep ve Onay Yönetimi])
+    P2([2.0 Araç Tahsis ve Teslim-İade])
+    P3([3.0 Yakıt ve Masraf Kaydı])
+    P4([4.0 İzleme ve Raporlama])
+
+    D1[(D1 Personel)]
+    D2[(D2 Araçlar)]
+    D3[(D3 Araç Talepleri)]
+    D4[(D4 Görev Tahsisleri)]
+    D5[(D5 Yakıt Masrafları)]
+
+    Personel -- "araç talep formu" --> P1
+    D1 -- "personel ve yetki bilgisi" --> P1
+    P1 -- "yeni talep kaydı" --> D3
+    P1 -- "onay bekleyen talepler" --> Yonetici
+    Yonetici -- "talep onay / ret kararı" --> P1
+    P1 -- "güncel talep durumu" --> D3
+    P1 -- "talep onay durumu" --> Personel
+
+    D3 -- "onaylı talep listesi" --> P2
+    P2 -- "onaylı talep listesi" --> FiloSorumlusu
+    FiloSorumlusu -- "araç tanımı, teslim/iade km kaydı" --> P2
+    D2 -- "müsait araç bilgisi" --> P2
+    D4 -- "açık tahsis kontrolü" --> P2
+    P2 -- "tahsis ve iade kaydı" --> D4
+    P2 -- "araç durum ve km güncelleme" --> D2
+    P2 -- "talep durum güncelleme" --> D3
+    P2 -- "tahsis ve araç bilgisi" --> Personel
+
+    Personel -- "yakıt fişi bilgisi" --> P3
+    D4 -- "aktif tahsis bilgisi" --> P3
+    P3 -- "yakıt masraf kaydı" --> D5
+
+    D1 -- "birim bilgisi" --> P4
+    D2 -- "araç ve km bilgisi" --> P4
+    D3 -- "talep geçmişi" --> P4
+    D4 -- "tahsis ve km farkı" --> P4
+    D5 -- "masraf tutarları" --> P4
+    P4 -- "birim maliyet raporu" --> Yonetici
+    P4 -- "aylık filo ve istisna raporu" --> FiloSorumlusu

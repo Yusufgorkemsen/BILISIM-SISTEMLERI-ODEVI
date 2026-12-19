@@ -1,0 +1,14 @@
+flowchart LR
+    D0{Sistem Geliştirme<br/>Kararı}
+    D0 -- "Özel Geliştirme (-120.000 TL)" --> E1([Olay 1 - Beklenen NŞD: +142.500 TL])
+    D0 -- "Hazır Paket (-180.000 TL)" --> E2([Olay 2 - Beklenen NŞD: +76.400 TL])
+    D0 -- "Excel İyileştirme (-25.000 TL)" --> E3([Olay 3 - Beklenen NŞD: +18.200 TL])
+
+    E1 -- "0.60 Yüksek Uyum" --> O11[1. Yıl +150k / 2. Yıl +200k]
+    E1 -- "0.40 Orta Uyum" --> O12[1. Yıl +100k / 2. Yıl +140k]
+
+    E2 -- "0.50 Standart Kullanım" --> O21[1. Yıl +140k / 2. Yıl +180k]
+    E2 -- "0.50 Ek Uyarlama Gerekli" --> O22[1. Yıl +90k / 2. Yıl +130k]
+
+    E3 -- "0.30 Kısmi Verim" --> O31[1. Yıl +35k / 2. Yıl +35k]
+    E3 -- "0.70 Hata Devamı" --> O32[1. Yıl +15k / 2. Yıl +15k]

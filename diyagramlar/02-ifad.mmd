@@ -1,0 +1,20 @@
+flowchart TD
+    K[FİLOTA - Kurumsal Filo Yönetim Sistemi]
+    K --> F1[1. Talep ve Onay İşlemleri]
+    K --> F2[2. Araç Tahsis ve Teslim-İade İşlemleri]
+    K --> F3[3. Yakıt ve Masraf Yönetimi]
+    K --> F4[4. İzleme ve Raporlama]
+
+    F1 --> F11[1.1 Araç Talebi Oluşturma]
+    F1 --> F12[1.2 Yönetici Onay ve Ret İşlemi]
+    F1 --> F13[1.3 Talep Durumu İzleme]
+
+    F2 --> F21[2.1 Müsait Araç Kontrolü ve Atama]
+    F2 --> F22[2.2 Araç Teslim ve Çıkış KM Kaydı]
+    F2 --> F23[2.3 Araç İade ve Dönüş KM Güncelleme]
+
+    F3 --> F31[3.1 Yakıt Fişi Girişi]
+    F3 --> F32[3.2 Masraf Doğrulama ve Eşleştirme]
+
+    F4 --> F41[4.1 Aylık Kullanım ve Maliyet Raporu]
+    F4 --> F42[4.2 İstisna Raporu - Geciken ve Yüksek Tüketim]

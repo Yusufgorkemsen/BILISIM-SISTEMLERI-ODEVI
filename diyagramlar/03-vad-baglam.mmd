@@ -1,0 +1,14 @@
+flowchart LR
+    Personel[Talep Eden Personel]
+    Yonetici[Birim Yöneticisi]
+    FiloSorumlusu[Filo Sorumlusu]
+    S0((0<br/>FİLOTA<br/>Filo Yönetim Sistemi))
+
+    Personel -- "araç talep formu, yakıt fişi bilgisi" --> S0
+    S0 -- "talep onay durumu, tahsis ve araç bilgisi" --> Personel
+
+    Yonetici -- "talep onay / ret kararı" --> S0
+    S0 -- "onay bekleyen talepler, birim maliyet raporu" --> Yonetici
+
+    FiloSorumlusu -- "araç tanımı, teslim/iade km kaydı" --> S0
+    S0 -- "onaylı talep listesi, aylık filo ve istisna raporu" --> FiloSorumlusu

@@ -1,0 +1,62 @@
+erDiagram
+    PERSONEL ||--o{ ARAC_TALEBI : "talep olusturur"
+    PERSONEL ||--o{ ARAC_TALEBI : "onaylar"
+    ARAC_TALEBI ||--o| GOREV_TAHSIS : "tahsis edilir"
+    ARAC ||--o{ GOREV_TAHSIS : "gorevlendirilir"
+    PERSONEL ||--o{ GOREV_TAHSIS : "teslim eder"
+    GOREV_TAHSIS ||--o{ YAKIT_MASRAF : "masraf icerir"
+
+    PERSONEL {
+        int personel_id PK
+        string sicil_no UK
+        string ad_soyad
+        string birim
+        string eposta UK
+        string rol
+        string ehliyet_sinifi
+        int aktif_mi
+    }
+
+    ARAC {
+        int arac_id PK
+        string plaka UK
+        string marka_model
+        string yakit_turu
+        int guncel_km
+        string durum
+    }
+
+    ARAC_TALEBI {
+        int talep_id PK
+        int personel_id FK
+        string gidilecek_yer
+        string gorev_amaci
+        date baslangic_tarihi
+        date bitis_tarihi
+        string durum
+        int onaylayan_id FK
+        string red_nedeni
+        date talep_tarihi
+    }
+
+    GOREV_TAHSIS {
+        int tahsis_id PK
+        int talep_id FK
+        int arac_id FK
+        int teslim_eden_id FK
+        int teslim_km
+        int iade_km
+        date teslim_tarihi
+        date iade_tarihi
+        string tahsis_durumu
+    }
+
+    YAKIT_MASRAF {
+        int masraf_id PK
+        int tahsis_id FK
+        string fis_no UK
+        date fis_tarihi
+        decimal yakit_litre
+        decimal tutar_tl
+        string odeme_turu
+    }
